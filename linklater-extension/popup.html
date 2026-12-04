@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Save to LinkLater</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup-root">
+      <header class="popup-header">
+        <img src="icons/icon-48.png" alt="LinkLater" class="popup-logo" />
+        <div>
+          <h1>LinkLater</h1>
+          <p>Save Anything. Connect Ideas.</p>
+        </div>
+      </header>
+
+      <div id="status-msg" class="status-msg" hidden></div>
+
+      <form id="save-form" class="popup-form">
+        <div class="field">
+          <label for="title-input">Title</label>
+          <input id="title-input" type="text" placeholder="Page title" required />
+        </div>
+
+        <div class="field">
+          <label for="url-input">URL</label>
+          <input id="url-input" type="url" placeholder="https://..." />
+        </div>
+
+        <div class="field">
+          <label for="note-input">Quick Note (optional)</label>
+          <textarea
+            id="note-input"
+            rows="3"
+            placeholder="Why are you saving this?"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">
+          Open LinkLater Save Form
+        </button>
+      </form>
+
+      <details class="settings-box">
+        <summary>Web App URL Settings</summary>
+        <div class="settings-body">
+          <label for="app-url-input">LinkLater App URL</label>
+          <div class="settings-row">
+            <input
+              id="app-url-input"
+              type="url"
+              placeholder="http://localhost:5178"
+            />
+            <button type="button" id="save-app-url-btn" class="btn-secondary">
+              Save
+            </button>
+          </div>
+        </div>
+      </details>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
