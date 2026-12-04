@@ -16,6 +16,7 @@ export default defineConfig({
           'vendor-supabase': ['@supabase/supabase-js'],
           'vendor-dexie': ['dexie'],
           'vendor-icons': ['lucide-react'],
+          'vendor-motion': ['motion'],
         },
       },
     },

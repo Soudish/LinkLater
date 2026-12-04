@@ -1,6 +1,7 @@
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   AlertCircle,
+  ArrowLeft,
   Download,
   Link2,
   Loader2,
@@ -63,9 +64,9 @@ export default function LoginPage() {
             <Link2 size={20} />
           </div>
           <div>
-            <div className="brand-title">LinkLater</div>
+            <div className="brand-title">Linqora / LinkLater</div>
             <div className="brand-subtitle">
-              Save Anything. Connect Ideas. Remember Everything.
+              Everything you save. Connected.
             </div>
           </div>
         </div>
@@ -149,6 +150,13 @@ export default function LoginPage() {
             </span>
           </div>
         )}
+
+        <div style={{ marginTop: 18, textAlign: 'center' }}>
+          <Link to="/" className="item-detail-link">
+            <ArrowLeft size={13} style={{ verticalAlign: '-2px', marginRight: 5 }} />
+            Back to Linqora home
+          </Link>
+        </div>
       </div>
     </div>
   );
