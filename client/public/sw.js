@@ -1,4 +1,4 @@
-const CACHE_NAME = 'linklater-shell-v2';
+const CACHE_NAME = 'linqora-shell-v3';
 const APP_SHELL_ASSETS = [
   '/',
   '/manifest.webmanifest',
@@ -43,6 +43,22 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Always fetch the latest manifest first so name/icon updates propagate immediately
+  if (requestUrl.pathname === '/manifest.webmanifest') {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request))
+    );
+    return;
+  }
+
   // Network-first for SPA navigations (including /share?url=..., /login, etc.)
   if (request.mode === 'navigate') {
     event.respondWith(
@@ -59,7 +75,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for same-origin static assets
+  // Cache-first for hashed/static assets
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
