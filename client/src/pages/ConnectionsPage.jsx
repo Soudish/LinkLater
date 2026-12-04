@@ -173,7 +173,7 @@ export default function ConnectionsPage() {
             </div>
             <h3>Add tags to at least 2 saved items to discover connections</h3>
             <p>
-              LinkLater connects ideas transparently by comparing shared tags with
+              Linqora connects ideas transparently by comparing shared tags with
               Jaccard similarity (<code>shared tags / total unique tags</code>).
               Items without tags are safely skipped.
             </p>

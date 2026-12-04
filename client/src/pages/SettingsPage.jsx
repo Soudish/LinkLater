@@ -92,7 +92,7 @@ export default function SettingsPage() {
         <div>
           <h1 className="page-title">Settings</h1>
           <p className="page-subtitle">
-            Manage your LinkLater profile, Google OAuth session, and offline IndexedDB cache.
+            Manage your Linqora profile, Google OAuth session, and offline IndexedDB cache.
           </p>
         </div>
       </div>
@@ -208,7 +208,7 @@ export default function SettingsPage() {
                 </div>
                 <div className="status-row-desc">
                   {isInstalled
-                    ? 'LinkLater is running in installed app mode.'
+                    ? 'Linqora is running in installed app mode.'
                     : canInstall
                       ? 'Ready to install for home-screen access and Web Share Target.'
                       : isIos

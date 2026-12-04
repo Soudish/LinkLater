@@ -11,7 +11,7 @@ export default function PublicOnlyRoute() {
     return (
       <div className="auth-loading-screen" role="status" aria-live="polite">
         <Loader2 size={28} className="spin" />
-        <p>Loading LinkLater...</p>
+        <p>Loading Linqora...</p>
       </div>
     );
   }

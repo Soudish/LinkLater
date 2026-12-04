@@ -1,8 +1,8 @@
-# LinkLater
+# Linqora
 
-**Save Anything. Connect Ideas. Remember Everything.**
+**Everything you save. Connected.**
 
-LinkLater is a cross-platform personal knowledge library that helps you save digital content across platforms, annotate it with personal notes, organize with tags and collections, work offline with IndexedDB (Dexie.js), and discover explainable relationships via tag-based Jaccard similarity.
+Linqora is a cross-platform personal knowledge library that helps you save digital content across platforms, annotate it with personal notes, organize with tags and collections, work offline with IndexedDB (Dexie.js), and discover explainable relationships via tag-based Jaccard similarity.
 
 ## Architecture (MVP)
 
@@ -63,7 +63,7 @@ Open the local URL printed by Vite (default `http://localhost:5178`).
 1. Open Chrome and navigate to `chrome://extensions`.
 2. Enable **Developer mode** (top-right).
 3. Click **Load unpacked** and select the `linklater-extension/` folder.
-4. Click the LinkLater extension icon on any webpage, or right-click a page, link, or selected text and choose **Save ... to LinkLater**.
+4. Click the Linqora extension icon on any webpage, or right-click a page, link, or selected text and choose **Save ... to Linqora**.
 5. *(Optional)* Expand **Web App URL Settings** inside the popup if deploying to a URL other than `http://localhost:5178`.
 
 ### 5. PWA & Android Web Share Target
@@ -73,5 +73,5 @@ Open the local URL printed by Vite (default `http://localhost:5178`).
    npm run build
    npm run preview
    ```
-2. Install LinkLater via the browser's **Install App / Add to Home Screen** prompt.
-3. On supported Android browsers, sharing a link or text from YouTube, Instagram, or Chrome offers **LinkLater**, opening `/share` with the shared metadata prefilled.
+2. Install Linqora via the browser's **Install App / Add to Home Screen** prompt.
+3. On supported Android browsers, sharing a link or text from YouTube, Instagram, or Chrome offers **Linqora**, opening `/share` with the shared metadata prefilled.

@@ -41,19 +41,19 @@ chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({
       id: MENU_IDS.SAVE_PAGE,
-      title: 'Save page to LinkLater',
+      title: 'Save page to Linqora',
       contexts: ['page'],
     });
 
     chrome.contextMenus.create({
       id: MENU_IDS.SAVE_LINK,
-      title: 'Save link to LinkLater',
+      title: 'Save link to Linqora',
       contexts: ['link'],
     });
 
     chrome.contextMenus.create({
       id: MENU_IDS.SAVE_SELECTION,
-      title: 'Save selection as note to LinkLater',
+      title: 'Save selection as note to Linqora',
       contexts: ['selection'],
     });
   });

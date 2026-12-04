@@ -86,7 +86,7 @@ export default function Topbar({ onOpenMenu }) {
             type="button"
             className="btn btn-secondary"
             onClick={promptInstall}
-            title="Install LinkLater as an app"
+            title="Install Linqora as an app"
           >
             <Download size={15} />
             <span>Install</span>

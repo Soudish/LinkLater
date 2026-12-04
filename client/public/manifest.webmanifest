@@ -1,14 +1,14 @@
 {
   "id": "/",
-  "name": "LinkLater — Personal Knowledge Library",
-  "short_name": "LinkLater",
-  "description": "Save Anything. Connect Ideas. Remember Everything.",
+  "name": "Linqora — Personal Knowledge Library",
+  "short_name": "Linqora",
+  "description": "Everything you save. Connected.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#090e1a",
-  "theme_color": "#0b1120",
+  "background_color": "#080b14",
+  "theme_color": "#080b14",
   "prefer_related_applications": false,
   "icons": [
     {

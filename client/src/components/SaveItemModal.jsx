@@ -120,7 +120,7 @@ export default function SaveItemModal() {
         <div className="modal-header">
           <div>
             <h2 id="save-modal-title" className="modal-title">
-              {mode === 'edit' ? 'Edit Saved Content' : 'Save Content to LinkLater'}
+              {mode === 'edit' ? 'Edit Saved Content' : 'Save Content to Linqora'}
             </h2>
             <p className="modal-subtitle">
               Save a URL or snippet with personal notes, tags, and collections.

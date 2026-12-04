@@ -3,7 +3,6 @@ import {
   AlertCircle,
   ArrowLeft,
   Download,
-  Link2,
   Loader2,
   Lock,
   Network,
@@ -12,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { usePwaInstall } from '../hooks/usePwaInstall';
+import LinqoraLogo from '../components/landing/LinqoraLogo';
 
 function GoogleLogo() {
   return (
@@ -59,15 +59,10 @@ export default function LoginPage() {
   return (
     <div className="auth-page">
       <div className="auth-card">
-        <div className="auth-brand">
-          <div className="brand-icon">
-            <Link2 size={20} />
-          </div>
-          <div>
-            <div className="brand-title">Linqora / LinkLater</div>
-            <div className="brand-subtitle">
-              Everything you save. Connected.
-            </div>
+        <div className="auth-brand" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 6 }}>
+          <LinqoraLogo size={34} />
+          <div className="brand-subtitle">
+            Everything you save. Connected.
           </div>
         </div>
 
@@ -137,7 +132,7 @@ export default function LoginPage() {
             style={{ width: '100%', marginTop: 18 }}
           >
             <Download size={16} />
-            <span>Install LinkLater App</span>
+            <span>Install Linqora App</span>
           </button>
         )}
 

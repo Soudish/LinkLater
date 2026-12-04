@@ -306,7 +306,7 @@ export default function SharePage() {
                   <span>Saving...</span>
                 </>
               ) : (
-                <span>Save to LinkLater</span>
+                <span>Save to Linqora</span>
               )}
             </button>
           </div>

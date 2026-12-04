@@ -9,10 +9,10 @@ import {
   Archive,
   Settings,
   X,
-  Link2,
   LogOut,
 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
+import LinqoraLogo from './landing/LinqoraLogo';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -37,7 +37,7 @@ function getInitials(name, email) {
 export default function Sidebar({ isOpen, onClose }) {
   const { profile, user, signOut, authActionLoading } = useAuth();
 
-  const displayName = profile?.full_name || user?.email || 'LinkLater User';
+  const displayName = profile?.full_name || user?.email || 'Linqora User';
   const email = profile?.email || user?.email || '';
   const avatarUrl = profile?.avatar_url || '';
 
@@ -50,13 +50,10 @@ export default function Sidebar({ isOpen, onClose }) {
       />
       <aside className={`sidebar ${isOpen ? 'open' : ''}`} aria-label="Primary Navigation">
         <div className="sidebar-brand">
-          <div className="brand-mark">
-            <div className="brand-icon">
-              <Link2 size={18} />
-            </div>
-            <div>
-              <div className="brand-title">LinkLater</div>
-              <div className="brand-subtitle">Personal Knowledge Library</div>
+          <div>
+            <LinqoraLogo size={32} />
+            <div className="brand-subtitle" style={{ marginTop: 4, paddingLeft: 2 }}>
+              Everything you save. Connected.
             </div>
           </div>
           <button
