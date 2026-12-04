@@ -2,17 +2,21 @@ import { useEffect, useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
+  Download,
   HardDrive,
   LogOut,
   Save,
   ShieldCheck,
+  Smartphone,
   Trash2,
 } from 'lucide-react';
 import { checkLocalDbHealth, clearUserLocalData } from '../db/dexieDb';
 import { useAuth } from '../hooks/useAuth';
+import { usePwaInstall } from '../hooks/usePwaInstall';
 
 export default function SettingsPage() {
   const { user, profile, updateProfile, signOut, authActionLoading } = useAuth();
+  const { canInstall, isInstalled, isIos, promptInstall } = usePwaInstall();
   const [fullName, setFullName] = useState(profile?.full_name || '');
   const [savingProfile, setSavingProfile] = useState(false);
   const [profileNotice, setProfileNotice] = useState(null);
@@ -194,6 +198,38 @@ export default function SettingsPage() {
                 <Trash2 size={15} />
                 <span>{clearingCache ? 'Clearing...' : 'Clear Cache'}</span>
               </button>
+            </div>
+
+            <div className="status-row">
+              <div>
+                <div className="status-row-title">
+                  <Smartphone size={14} style={{ verticalAlign: '-2px', marginRight: 6 }} />
+                  Mobile &amp; Desktop App (PWA)
+                </div>
+                <div className="status-row-desc">
+                  {isInstalled
+                    ? 'LinkLater is running in installed app mode.'
+                    : canInstall
+                      ? 'Ready to install for home-screen access and Web Share Target.'
+                      : isIos
+                        ? 'In Safari, tap Share then "Add to Home Screen" to install.'
+                        : 'Open the browser menu (⋮) and choose "Install app" or "Add to Home screen".'}
+                </div>
+              </div>
+              {isInstalled ? (
+                <span className="badge badge-success">Installed</span>
+              ) : canInstall ? (
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={promptInstall}
+                >
+                  <Download size={15} />
+                  <span>Install App</span>
+                </button>
+              ) : (
+                <span className="badge badge-info">PWA Ready</span>
+              )}
             </div>
 
             <div className="status-row">

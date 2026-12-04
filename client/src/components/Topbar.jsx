@@ -1,12 +1,22 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Menu, Plus, Search, UserCheck, Wifi, WifiOff } from 'lucide-react';
+import {
+  Download,
+  Menu,
+  Plus,
+  Search,
+  UserCheck,
+  Wifi,
+  WifiOff,
+} from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { useLibrary } from '../hooks/useLibrary';
+import { usePwaInstall } from '../hooks/usePwaInstall';
 
 export default function Topbar({ onOpenMenu }) {
   const { profile, user } = useAuth();
   const { openCreateModal, pendingSyncCount } = useLibrary();
+  const { canInstall, isInstalled, promptInstall } = usePwaInstall();
   const navigate = useNavigate();
 
   const [searchInput, setSearchInput] = useState('');
@@ -70,6 +80,18 @@ export default function Topbar({ onOpenMenu }) {
           {isOnline ? <Wifi size={13} /> : <WifiOff size={13} />}
           {isOnline ? 'Online' : 'Offline'}
         </span>
+
+        {canInstall && !isInstalled && (
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={promptInstall}
+            title="Install LinkLater as an app"
+          >
+            <Download size={15} />
+            <span>Install</span>
+          </button>
+        )}
 
         <Link to="/settings" className="btn btn-secondary topbar-user-pill">
           <UserCheck size={15} />

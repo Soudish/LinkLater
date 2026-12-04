@@ -1,13 +1,16 @@
 import { useLocation } from 'react-router-dom';
 import {
   AlertCircle,
+  Download,
   Link2,
   Loader2,
   Lock,
   Network,
   ShieldCheck,
+  Smartphone,
 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
+import { usePwaInstall } from '../hooks/usePwaInstall';
 
 function GoogleLogo() {
   return (
@@ -40,6 +43,7 @@ export default function LoginPage() {
     clearAuthError,
     isSupabaseConfigured,
   } = useAuth();
+  const { canInstall, isInstalled, isIos, promptInstall } = usePwaInstall();
   const location = useLocation();
   const from = location.state?.from;
   const redirectPath = from
@@ -123,6 +127,28 @@ export default function LoginPage() {
             <span>Offline-ready local cache via IndexedDB (Dexie.js)</span>
           </div>
         </div>
+
+        {!isInstalled && canInstall && (
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={promptInstall}
+            style={{ width: '100%', marginTop: 18 }}
+          >
+            <Download size={16} />
+            <span>Install LinkLater App</span>
+          </button>
+        )}
+
+        {!isInstalled && !canInstall && isIos && (
+          <div className="auth-feature-item" style={{ marginTop: 16 }}>
+            <Smartphone size={15} />
+            <span>
+              On iPhone/iPad Safari: tap <strong>Share</strong> then{' '}
+              <strong>Add to Home Screen</strong> to install.
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );

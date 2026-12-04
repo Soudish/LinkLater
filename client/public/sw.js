@@ -1,7 +1,6 @@
-const CACHE_NAME = 'linklater-shell-v1';
+const CACHE_NAME = 'linklater-shell-v2';
 const APP_SHELL_ASSETS = [
   '/',
-  '/index.html',
   '/manifest.webmanifest',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
@@ -11,7 +10,9 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL_ASSETS))
+      .then((cache) =>
+        Promise.allSettled(APP_SHELL_ASSETS.map((url) => cache.add(url)))
+      )
       .then(() => self.skipWaiting())
   );
 });
@@ -42,7 +43,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for SPA navigations (including /share?url=...)
+  // Network-first for SPA navigations (including /share?url=..., /login, etc.)
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
@@ -53,12 +54,12 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => caches.match('/index.html'))
+        .catch(() => caches.match('/'))
     );
     return;
   }
 
-  // Cache-first for static assets under /assets or /icons
+  // Cache-first for same-origin static assets
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
