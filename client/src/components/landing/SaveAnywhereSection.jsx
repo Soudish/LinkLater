@@ -93,7 +93,7 @@ export default function SaveAnywhereSection() {
                           alignItems: 'center',
                           gap: 6,
                           paddingBottom: 8,
-                          borderBottom: '1px solid rgba(255,255,255,0.08)',
+                          borderBottom: '1px solid var(--lq-border)',
                         }}
                       >
                         <span
@@ -101,13 +101,13 @@ export default function SaveAnywhereSection() {
                             width: 8,
                             height: 8,
                             borderRadius: 999,
-                            background: '#7775FF',
+                            background: 'var(--lq-accent)',
                           }}
                         />
                         <span
                           style={{
                             fontSize: '0.72rem',
-                            color: '#929BB0',
+                            color: 'var(--lq-muted)',
                           }}
                         >
                           linqora.app/saved
@@ -127,24 +127,11 @@ export default function SaveAnywhereSection() {
                   )}
 
                   {mockupType === 'mobile' && (
-                    <div
-                      style={{
-                        width: 146,
-                        margin: '0 auto',
-                        height: '100%',
-                        borderRadius: 12,
-                        border: '1px solid rgba(255,255,255,0.14)',
-                        background: '#080B14',
-                        padding: 10,
-                        display: 'flex',
-                        flexDirection: 'column',
-                        justifyContent: 'space-between',
-                      }}
-                    >
+                    <div className="lq-mockup-phone">
                       <div
                         style={{
                           fontSize: '0.68rem',
-                          color: '#929BB0',
+                          color: 'var(--lq-muted)',
                           textAlign: 'center',
                         }}
                       >
@@ -154,8 +141,8 @@ export default function SaveAnywhereSection() {
                         style={{
                           padding: '8px 10px',
                           borderRadius: 8,
-                          background: 'rgba(119,117,255,0.18)',
-                          border: '1px solid rgba(119,117,255,0.45)',
+                          background: 'var(--lq-pill-active-bg)',
+                          border: '1px solid rgba(119,117,255,0.4)',
                           fontSize: '0.74rem',
                           fontWeight: 600,
                           textAlign: 'center',
@@ -166,7 +153,7 @@ export default function SaveAnywhereSection() {
                       <div
                         style={{
                           fontSize: '0.66rem',
-                          color: '#7ee4f8',
+                          color: 'var(--lq-cyan-text)',
                           textAlign: 'center',
                         }}
                       >
@@ -176,18 +163,7 @@ export default function SaveAnywhereSection() {
                   )}
 
                   {mockupType === 'extension' && (
-                    <div
-                      style={{
-                        borderRadius: 10,
-                        border: '1px solid rgba(255,255,255,0.12)',
-                        background: '#080B14',
-                        padding: 10,
-                        height: '100%',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        justifyContent: 'space-between',
-                      }}
-                    >
+                    <div className="lq-mockup-ext">
                       <div
                         style={{
                           display: 'flex',
@@ -197,15 +173,15 @@ export default function SaveAnywhereSection() {
                         }}
                       >
                         <span>Save to Linqora</span>
-                        <span style={{ color: '#35C8E8' }}>MV3</span>
+                        <span style={{ color: 'var(--lq-cyan)' }}>MV3</span>
                       </div>
                       <div
                         style={{
                           padding: '6px 8px',
                           borderRadius: 6,
-                          background: '#121A2A',
+                          background: 'var(--lq-mockup-subwell)',
                           fontSize: '0.7rem',
-                          color: '#929BB0',
+                          color: 'var(--lq-muted)',
                         }}
                       >
                         Right-click link or selection
@@ -214,7 +190,7 @@ export default function SaveAnywhereSection() {
                         style={{
                           padding: '6px 8px',
                           borderRadius: 6,
-                          background: '#7775FF',
+                          background: 'var(--lq-accent)',
                           color: '#fff',
                           fontSize: '0.72rem',
                           fontWeight: 600,
@@ -236,13 +212,13 @@ export default function SaveAnywhereSection() {
                       marginBottom: 8,
                     }}
                   >
-                    <Icon size={18} color="#7775FF" />
+                    <Icon size={18} color="var(--lq-accent)" />
                     <h3 style={{ margin: 0, fontSize: '1.1rem' }}>{title}</h3>
                   </div>
                   <p
                     style={{
                       margin: '0 0 6px',
-                      color: '#F5F7FF',
+                      color: 'var(--lq-text)',
                       fontSize: '0.94rem',
                       fontWeight: 500,
                     }}

@@ -12,6 +12,7 @@ import {
 import { useAuth } from '../hooks/useAuth';
 import { useLibrary } from '../hooks/useLibrary';
 import { usePwaInstall } from '../hooks/usePwaInstall';
+import ThemeToggle from './ThemeToggle';
 
 export default function Topbar({ onOpenMenu }) {
   const { profile, user } = useAuth();
@@ -61,7 +62,7 @@ export default function Topbar({ onOpenMenu }) {
           <Search size={16} />
           <input
             type="search"
-            placeholder="Search titles, notes, or tags..."
+            placeholder="Search library..."
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             aria-label="Search saved content"
@@ -71,12 +72,19 @@ export default function Topbar({ onOpenMenu }) {
 
       <div className="topbar-actions">
         {pendingSyncCount > 0 && (
-          <span className="badge badge-warning" title="Offline changes waiting to sync">
+          <span
+            className="badge badge-warning topbar-hide-mobile"
+            title="Offline changes waiting to sync"
+          >
             {pendingSyncCount} pending
           </span>
         )}
 
-        <span className={`badge ${isOnline ? 'badge-success' : 'badge-warning'}`}>
+        <span
+          className={`badge topbar-hide-mobile ${
+            isOnline ? 'badge-success' : 'badge-warning'
+          }`}
+        >
           {isOnline ? <Wifi size={13} /> : <WifiOff size={13} />}
           {isOnline ? 'Online' : 'Offline'}
         </span>
@@ -84,7 +92,7 @@ export default function Topbar({ onOpenMenu }) {
         {canInstall && !isInstalled && (
           <button
             type="button"
-            className="btn btn-secondary"
+            className="btn btn-secondary topbar-hide-mobile"
             onClick={promptInstall}
             title="Install Linqora as an app"
           >
@@ -93,18 +101,24 @@ export default function Topbar({ onOpenMenu }) {
           </button>
         )}
 
-        <Link to="/settings" className="btn btn-secondary topbar-user-pill">
+        <ThemeToggle />
+
+        <Link
+          to="/settings"
+          className="btn btn-secondary topbar-user-pill topbar-hide-mobile"
+        >
           <UserCheck size={15} />
           <span>{firstName}</span>
         </Link>
 
         <button
           type="button"
-          className="btn btn-primary"
+          className="btn btn-primary topbar-save-btn"
           onClick={() => openCreateModal()}
         >
           <Plus size={16} />
-          <span>Save Content</span>
+          <span className="topbar-hide-mobile">Save Content</span>
+          <span className="mobile-only">Save</span>
         </button>
       </div>
     </header>

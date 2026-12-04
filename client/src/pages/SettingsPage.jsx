@@ -5,18 +5,22 @@ import {
   Download,
   HardDrive,
   LogOut,
+  Moon,
   Save,
   ShieldCheck,
   Smartphone,
+  Sun,
   Trash2,
 } from 'lucide-react';
 import { checkLocalDbHealth, clearUserLocalData } from '../db/dexieDb';
 import { useAuth } from '../hooks/useAuth';
 import { usePwaInstall } from '../hooks/usePwaInstall';
+import { useTheme } from '../hooks/useTheme';
 
 export default function SettingsPage() {
   const { user, profile, updateProfile, signOut, authActionLoading } = useAuth();
   const { canInstall, isInstalled, isIos, promptInstall } = usePwaInstall();
+  const { theme, setTheme } = useTheme();
   const [fullName, setFullName] = useState(profile?.full_name || '');
   const [savingProfile, setSavingProfile] = useState(false);
   const [profileNotice, setProfileNotice] = useState(null);
@@ -165,6 +169,33 @@ export default function SettingsPage() {
           </div>
 
           <div className="status-list">
+            <div className="status-row">
+              <div>
+                <div className="status-row-title">Appearance</div>
+                <div className="status-row-desc">
+                  Choose between Dark and Light mode across Linqora.
+                </div>
+              </div>
+              <div className="theme-segmented" role="group" aria-label="Theme selection">
+                <button
+                  type="button"
+                  className={`theme-segment-btn ${theme === 'dark' ? 'active' : ''}`}
+                  onClick={() => setTheme('dark')}
+                >
+                  <Moon size={14} />
+                  <span>Dark</span>
+                </button>
+                <button
+                  type="button"
+                  className={`theme-segment-btn ${theme === 'light' ? 'active' : ''}`}
+                  onClick={() => setTheme('light')}
+                >
+                  <Sun size={14} />
+                  <span>Light</span>
+                </button>
+              </div>
+            </div>
+
             <div className="status-row">
               <div>
                 <div className="status-row-title">

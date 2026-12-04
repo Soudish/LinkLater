@@ -7,6 +7,17 @@ const appUrlInput = document.getElementById('app-url-input');
 const saveAppUrlBtn = document.getElementById('save-app-url-btn');
 const saveForm = document.getElementById('save-form');
 const statusMsg = document.getElementById('status-msg');
+const themeToggleBtn = document.getElementById('theme-toggle-btn');
+
+let currentTheme = 'dark';
+
+function applyPopupTheme(theme) {
+  currentTheme = theme === 'light' ? 'light' : 'dark';
+  document.body.setAttribute('data-theme', currentTheme);
+  if (themeToggleBtn) {
+    themeToggleBtn.textContent = currentTheme === 'dark' ? 'Light' : 'Dark';
+  }
+}
 
 function showStatus(text, isError = false) {
   statusMsg.textContent = text;
@@ -29,11 +40,15 @@ function normalizeBaseUrl(raw) {
 }
 
 async function initPopup() {
-  const [{ appBaseUrl }, tabs] = await Promise.all([
-    chrome.storage.sync.get({ appBaseUrl: DEFAULT_APP_URL }),
+  const [{ appBaseUrl, popupTheme }, tabs] = await Promise.all([
+    chrome.storage.sync.get({
+      appBaseUrl: DEFAULT_APP_URL,
+      popupTheme: 'dark',
+    }),
     chrome.tabs.query({ active: true, currentWindow: true }),
   ]);
 
+  applyPopupTheme(popupTheme);
   appUrlInput.value = normalizeBaseUrl(appBaseUrl) || DEFAULT_APP_URL;
 
   const activeTab = tabs[0];
@@ -79,5 +94,13 @@ saveForm.addEventListener('submit', async (event) => {
   await chrome.tabs.create({ url: targetUrl });
   window.close();
 });
+
+if (themeToggleBtn) {
+  themeToggleBtn.addEventListener('click', async () => {
+    const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    applyPopupTheme(nextTheme);
+    await chrome.storage.sync.set({ popupTheme: nextTheme });
+  });
+}
 
 initPopup();

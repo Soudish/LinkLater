@@ -15,8 +15,8 @@ export default function LinqoraLogo({ size = 30 }) {
           width="34"
           height="34"
           rx="10"
-          fill="#121A2A"
-          stroke="rgba(255,255,255,0.12)"
+          fill="var(--lq-card, var(--bg-surface, #121A2A))"
+          stroke="var(--lq-border-strong, var(--border-strong, rgba(255,255,255,0.14)))"
         />
         <path
           d="M12.5 23.5L18 12.5L24.5 18.5L12.5 23.5Z"
@@ -26,7 +26,12 @@ export default function LinqoraLogo({ size = 30 }) {
         />
         <circle cx="18" cy="12" r="2.75" fill="#7775FF" />
         <circle cx="24.5" cy="18.5" r="2.5" fill="#35C8E8" />
-        <circle cx="12.5" cy="23.5" r="2.75" fill="#F5F7FF" />
+        <circle
+          cx="12.5"
+          cy="23.5"
+          r="2.75"
+          fill="var(--lq-text, var(--text-primary, #F5F7FF))"
+        />
         <defs>
           <linearGradient
             id="lq-grad"

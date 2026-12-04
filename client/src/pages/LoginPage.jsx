@@ -12,6 +12,7 @@ import {
 import { useAuth } from '../hooks/useAuth';
 import { usePwaInstall } from '../hooks/usePwaInstall';
 import LinqoraLogo from '../components/landing/LinqoraLogo';
+import ThemeToggle from '../components/ThemeToggle';
 
 function GoogleLogo() {
   return (
@@ -59,11 +60,18 @@ export default function LoginPage() {
   return (
     <div className="auth-page">
       <div className="auth-card">
-        <div className="auth-brand" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 6 }}>
-          <LinqoraLogo size={34} />
-          <div className="brand-subtitle">
-            Everything you save. Connected.
+        <div
+          className="auth-brand"
+          style={{
+            justifyContent: 'space-between',
+            alignItems: 'flex-start',
+          }}
+        >
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <LinqoraLogo size={34} />
+            <div className="brand-subtitle">Everything you save. Connected.</div>
           </div>
+          <ThemeToggle />
         </div>
 
         <h1 className="auth-title">Sign in to your library</h1>

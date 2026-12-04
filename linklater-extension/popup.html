@@ -9,11 +9,22 @@
   <body>
     <main class="popup-root">
       <header class="popup-header">
-        <img src="icons/icon-48.png" alt="Linqora" class="popup-logo" />
-        <div>
-          <h1>Linqora</h1>
-          <p>Everything you save. Connected.</p>
+        <div class="popup-brand">
+          <img src="icons/icon-48.png" alt="Linqora" class="popup-logo" />
+          <div>
+            <h1>Linqora</h1>
+            <p>Everything you save. Connected.</p>
+          </div>
         </div>
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          class="theme-btn"
+          title="Switch theme"
+          aria-label="Switch theme"
+        >
+          Light
+        </button>
       </header>
 
       <div id="status-msg" class="status-msg" hidden></div>

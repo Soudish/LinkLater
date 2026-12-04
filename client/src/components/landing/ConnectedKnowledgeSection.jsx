@@ -140,7 +140,9 @@ export default function ConnectedKnowledgeSection() {
                     y1={edge.a.y}
                     x2={edge.b.x}
                     y2={edge.b.y}
-                    stroke={isHighlighted ? '#35C8E8' : 'rgba(119,117,255,0.28)'}
+                    stroke={
+                      isHighlighted ? 'var(--lq-cyan)' : 'var(--lq-edge-muted)'
+                    }
                     strokeWidth={isHighlighted ? '0.75' : '0.4'}
                     strokeDasharray={isHighlighted ? 'none' : '1.4 1.4'}
                     initial={{ pathLength: 0, opacity: 0 }}

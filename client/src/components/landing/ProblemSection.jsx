@@ -70,7 +70,7 @@ export default function ProblemSection() {
                 <Icon size={21} />
               </div>
               <h3>{title}</h3>
-              <p style={{ color: '#F5F7FF', fontWeight: 500, marginBottom: 8 }}>
+              <p style={{ color: 'var(--lq-text)', fontWeight: 500, marginBottom: 8 }}>
                 {description}
               </p>
               <p>{detail}</p>

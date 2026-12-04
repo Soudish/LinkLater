@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { motion, useMotionValueEvent, useScroll } from 'motion/react';
 import LinqoraLogo from './LinqoraLogo';
+import ThemeToggle from '../ThemeToggle';
 import { LINQORA_EASE } from './motionPresets';
 
 const NAV_LINKS = [
@@ -63,6 +64,7 @@ export default function LandingNavbar() {
           </nav>
 
           <div className="lq-nav-actions">
+            <ThemeToggle />
             <Link to="/login" className="lq-btn lq-btn-ghost">
               Sign In
             </Link>
@@ -77,15 +79,18 @@ export default function LandingNavbar() {
             </motion.div>
           </div>
 
-          <button
-            type="button"
-            className="lq-mobile-toggle"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X size={19} /> : <Menu size={19} />}
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <ThemeToggle className="mobile-only" />
+            <button
+              type="button"
+              className="lq-mobile-toggle"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileOpen}
+            >
+              {mobileOpen ? <X size={19} /> : <Menu size={19} />}
+            </button>
+          </div>
         </div>
       </motion.header>
 

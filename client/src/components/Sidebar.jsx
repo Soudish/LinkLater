@@ -10,8 +10,10 @@ import {
   Settings,
   X,
   LogOut,
+  Download,
 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
+import { usePwaInstall } from '../hooks/usePwaInstall';
 import LinqoraLogo from './landing/LinqoraLogo';
 
 const NAV_ITEMS = [
@@ -36,6 +38,7 @@ function getInitials(name, email) {
 
 export default function Sidebar({ isOpen, onClose }) {
   const { profile, user, signOut, authActionLoading } = useAuth();
+  const { canInstall, isInstalled, promptInstall } = usePwaInstall();
 
   const displayName = profile?.full_name || user?.email || 'Linqora User';
   const email = profile?.email || user?.email || '';
@@ -82,6 +85,17 @@ export default function Sidebar({ isOpen, onClose }) {
         </nav>
 
         <div className="sidebar-footer">
+          {canInstall && !isInstalled && (
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={promptInstall}
+              style={{ width: '100%', marginBottom: 12 }}
+            >
+              <Download size={15} />
+              <span>Install App</span>
+            </button>
+          )}
           <div className="sidebar-user">
             {avatarUrl ? (
               <img

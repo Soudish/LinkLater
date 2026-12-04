@@ -67,38 +67,20 @@ export default function HowItWorksSection() {
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 <div
-                  style={{
-                    padding: '10px 12px',
-                    borderRadius: 9,
-                    background: '#080B14',
-                    border: '1px solid rgba(255,255,255,0.08)',
-                    fontSize: '0.82rem',
-                    color: '#7ee4f8',
-                  }}
+                  className="lq-mockup-well"
+                  style={{ fontSize: '0.82rem', color: 'var(--lq-cyan-text)' }}
                 >
                   https://youtube.com/watch?v=react-architecture
                 </div>
                 <div
-                  style={{
-                    padding: '10px 12px',
-                    borderRadius: 9,
-                    background: '#080B14',
-                    border: '1px solid rgba(255,255,255,0.08)',
-                    fontSize: '0.86rem',
-                    fontWeight: 600,
-                  }}
+                  className="lq-mockup-well"
+                  style={{ fontSize: '0.86rem', fontWeight: 600 }}
                 >
                   React Architecture &amp; State Boundaries
                 </div>
                 <div
-                  style={{
-                    padding: '10px 12px',
-                    borderRadius: 9,
-                    background: '#080B14',
-                    border: '1px solid rgba(255,255,255,0.08)',
-                    fontSize: '0.8rem',
-                    color: '#929BB0',
-                  }}
+                  className="lq-mockup-well"
+                  style={{ fontSize: '0.8rem', color: 'var(--lq-muted)' }}
                 >
                   Note: Watch 12:30 section on separating domain services from UI.
                 </div>

@@ -2,7 +2,14 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
 import { initPwaListeners } from './utils/pwaInstall';
+import { THEME_STORAGE_KEY } from './context/ThemeContext';
 import './styles/index.css';
+
+// Apply saved theme immediately before first React paint to prevent theme flash.
+const initialTheme =
+  window.localStorage.getItem(THEME_STORAGE_KEY) === 'light' ? 'light' : 'dark';
+document.documentElement.setAttribute('data-theme', initialTheme);
+document.documentElement.style.colorScheme = initialTheme;
 
 initPwaListeners();
 
