@@ -1,9 +1,9 @@
-const CACHE_NAME = 'linqora-shell-v3';
+const CACHE_NAME = 'linqora-shell-v4';
 const APP_SHELL_ASSETS = [
   '/',
-  '/manifest.webmanifest',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
+  '/linqora.webmanifest',
+  '/icons/linqora-192.png',
+  '/icons/linqora-512.png',
 ];
 
 self.addEventListener('install', (event) => {
@@ -43,8 +43,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Always fetch the latest manifest first so name/icon updates propagate immediately
-  if (requestUrl.pathname === '/manifest.webmanifest') {
+  // Always fetch the latest manifest from network first
+  if (requestUrl.pathname.endsWith('.webmanifest')) {
     event.respondWith(
       fetch(request)
         .then((response) => {

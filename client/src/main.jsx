@@ -15,9 +15,12 @@ initPwaListeners();
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {
-      // Service worker registration is progressive; ignore errors on unsupported hosts.
-    });
+    navigator.serviceWorker
+      .register('/sw.js', { updateViaCache: 'none' })
+      .then((reg) => reg.update().catch(() => {}))
+      .catch(() => {
+        // Service worker registration is progressive; ignore errors on unsupported hosts.
+      });
   });
 }
 

@@ -1,13 +1,13 @@
 {
   "rewrites": [
     {
-      "source": "/((?!assets/|icons/|sw\\.js|manifest\\.webmanifest).*)",
+      "source": "/((?!assets/|icons/|sw\\.js|linqora\\.webmanifest|manifest\\.webmanifest).*)",
       "destination": "/index.html"
     }
   ],
   "headers": [
     {
-      "source": "/manifest.webmanifest",
+      "source": "/linqora.webmanifest",
       "headers": [
         {
           "key": "Content-Type",
@@ -15,7 +15,7 @@
         },
         {
           "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
+          "value": "no-cache, no-store, must-revalidate"
         }
       ]
     },
